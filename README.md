@@ -22,17 +22,23 @@ So the small everyday pieces (terminal, notifications, launcher) match the rest 
 | `fastfetch/` | the info box shown when a terminal opens, and the startup logos (plain text art, swappable) |
 | `mako/` | notifications: themed colours, do-not-disturb mode, and a `notify-hook` for quote notifications |
 | `rofi/` | app launcher (SUPER+Space), clipboard picker and the small menus |
+| `gtk-3.0/`, `gtk-4.0/` | the dark colour set GTK apps use (the theme engine rewrites it per look) |
 
 ## Install
 
 ```sh
 git clone https://github.com/hanzoolo/uyanArch-extras
 cd uyanArch-extras
-./install.sh             # backs up your existing fish/foot/mako/rofi/fastfetch files first
+./install.sh             # backs up your existing fish/foot/mako/rofi/fastfetch/gtk files first
 chsh -s /usr/bin/fish    # optional: make fish your login shell
 ```
 
-Packages: `fish foot mako rofi fastfetch ttf-jetbrains-mono-nerd`.
+Packages: `fish foot mako rofi fastfetch adw-gtk-theme ttf-jetbrains-mono-nerd`. Set the GTK theme once:
+
+```sh
+gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+```
 
 SUPER+SHIFT+Enter opens a terminal without the logo, once. Turn the box off for good in Settings › Terminal, or set `td_show_box` to `no` in `fish/conf.d/terminal-design.fish`.
 
