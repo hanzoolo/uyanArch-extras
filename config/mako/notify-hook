@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Run by mako for every notification (`on-notify=exec notify-hook "$id" <sound> [volume]`).
+
+1. Records which app sent it (controlpanel/notify_cfg.SEEN_FILE) — that list is
+   what Settings > Notifications shows.
+2. Plays <sound>: a file path, `default` (the default sound from the
+   controlpanel-notify region of mako/config) or `none`, at [volume] (that app's own volume)
+   or else the region's main volume, times the sound's loudness-matching gain.
+
+One sound at a time: a burst of notifications plays one sound, not ten.
+Never raises — a broken hook must not affect notifications themselves.
+"""
+import fcntl
+import json
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.expanduser("~/.config/controlpanel"))
+
+
+def main():
+    nid = sys.argv[1] if len(sys.argv) > 1 else ""
+    sound = sys.argv[2] if len(sys.argv) > 2 else "default"
+    own_vol = sys.argv[3] if len(sys.argv) > 3 else None
+    try:
+        import notify_cfg as N
+    except Exception:
+        N = None
+
+    # who sent it
+    if N and nid:
+        try:
+            r = subprocess.run(["makoctl", "list", "-j"], capture_output=True, text=True, timeout=1.5)
+            for n in json.loads(r.stdout or "[]"):
+                if str(n.get("id")) == nid:
+                    N.record_seen(n.get("app_name") or "", n.get("summary") or "")
+                    break
+        except Exception:
+            pass
+
+    if sound == "none":
+        return
+    volume = 0.8
+    if N:
+        try:
+            head = N.parse()[0]
+            volume = N.clamp_volume(own_vol) if own_vol is not None else None
+            if volume is None:
+                volume = N.clamp_volume(head.get("volume"), 0.8)
+            if sound == "default":
+                sound = head.get("default_sound") or "none"
+            volume = N.effective_volume(sound, volume)
+        except Exception:
+            sound = N.DEFAULT_SOUND if sound == "default" else sound
+            volume = volume if isinstance(volume, float) else 0.8
+    elif sound == "default":
+        sound = "/usr/share/sounds/freedesktop/stereo/message.oga"
+    if sound == "none" or not os.path.exists(sound):
+        return
+
+    lock = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "mako-notify-sound.lock")
+    with open(lock, "w") as lk:
+        try:
+            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return                      # a sound is already playing
+        subprocess.run(["pw-play", "--volume", str(volume), sound],
+                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=15)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        pass

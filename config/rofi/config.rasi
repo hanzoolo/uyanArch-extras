@@ -1,0 +1,11 @@
+/* Shared rofi settings. Default theme = the compact list (Alt+Tab, dmenu menus);
+ * SUPER+Space passes `-theme launcher` for the icon grid. */
+configuration {
+    show-icons:          true;
+    icon-theme:          "Papirus-Dark";
+    drun-display-format: "{name}";
+    display-drun:        "󰍉";
+    font:                "JetBrainsMono Nerd Font 11";
+}
+
+@theme "menu"

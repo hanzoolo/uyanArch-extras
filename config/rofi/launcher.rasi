@@ -1,0 +1,74 @@
+/* SUPER+Space: centred card with a grid of app tiles. */
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @text;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            760px;
+    background-color: @surface;
+    border:           1px;
+    border-color:     @hairline;
+    border-radius:    14px;
+    padding:          18px;
+}
+
+mainbox {
+    spacing:  14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @field;
+    border-radius:    10px;
+    padding:          11px 14px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt { text-color: @accent; }
+
+entry {
+    placeholder:       "Search apps…";
+    placeholder-color: @muted;
+    cursor:            text;
+}
+
+listview {
+    columns:      5;
+    flow:         horizontal;
+    lines:        3;
+    fixed-height: true;
+    fixed-columns: true;
+    dynamic:      false;
+    spacing:      6px;
+    scrollbar:    false;
+}
+
+element {
+    orientation:   vertical;
+    padding:       14px 8px 10px;
+    border-radius: 12px;
+    spacing:       8px;
+}
+
+element selected.normal, element selected.urgent, element selected.active {
+    background-color: @accent-soft;
+}
+
+element-icon {
+    size:             52px;
+    horizontal-align: 0.5;
+    text-color:       inherit;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color:       inherit;
+}
+
+element selected.normal element-text { text-color: @accent; }

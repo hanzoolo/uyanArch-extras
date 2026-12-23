@@ -1,0 +1,76 @@
+{
+    "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/dev/doc/json_schema.json",
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/logos/predator.txt",
+        "padding": {
+            "right": 6
+        }
+    },
+    "display": {
+        "separator": "  ",
+        "color": "white",
+        "constants": [
+            "\u001b[37m",
+            "\u001b[38;5;16m",
+            "\u001b[38;5;17m",
+            "\u001b[38;5;18m"
+        ]
+    },
+    "modules": [
+        "break",
+        {
+            "type": "custom",
+            "key": "╭───────────────────────────────────╮"
+        },
+        {
+            "type": "kernel",
+            "key": "│ {#cyan}{#keys}  kernel",
+            "format": "{#cyan}{release>22}{#output} │"
+        },
+        {
+            "type": "command",
+            "key": "│   uptime",
+            "text": "uptime -p | cut -d ' ' -f 2-",
+            "format": "{>22} │"
+        },
+        {
+            "type": "shell",
+            "key": "│ {#cyan}{#keys}  shell ",
+            "format": "{#cyan}{pretty-name>22}{#output} │"
+        },
+        {
+            "type": "command",
+            "key": "│ {#light_black}{#keys}  mem   ",
+            "text": "free -m | awk 'NR==2{printf \"%.2f GiB / %.2f GiB\",$3/1024,$2/1024}'",
+            "format": "{#light_black}{>22}{#output} │"
+        },
+        {
+            "type": "packages",
+            "key": "│   pkgs  ",
+            "format": "{all>22} │"
+        },
+        {
+            "type": "command",
+            "key": "│ {#cyan}{#keys}  user  ",
+            "text": "echo $USER",
+            "format": "{#light_cyan}{>22}{#output} │"
+        },
+        {
+            "type": "command",
+            "key": "│   hname ",
+            "text": "hostnamectl hostname",
+            "format": "{>22} │"
+        },
+        {
+            "type": "os",
+            "key": "│ {#light_blue}󰻀{#keys}  distro",
+            "format": "{#light_blue}{pretty-name>22}{#output} │"
+        },
+        {
+            "type": "custom",
+            "key": "╰───────────────────────────────────╯"
+        },
+        "break"
+    ]
+}

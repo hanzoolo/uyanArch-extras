@@ -1,0 +1,12 @@
+/* Rofi palette — the only rofi file with colour literals.
+ * Recoloured by controlpanel/themes.py: edit on the Default theme, then run
+ * `themes.py rebase rofi/colors.rasi` if a colour is added or removed. */
+* {
+    surface:     rgba(13, 13, 13, 0.88);
+    field:       rgba(255, 255, 255, 0.06);
+    hairline:    rgba(255, 255, 255, 0.10);
+    text:        #ffffff;
+    muted:       #9ca3af;
+    accent:      #f5a623;
+    accent-soft: rgba(245, 166, 35, 0.16);
+}

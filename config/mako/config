@@ -1,0 +1,76 @@
+# mako — themed to match the Waybar "pill" style
+# bg rgba(15,15,15,0.8) = #0f0f0fcc ; border rgba(255,255,255,0.45) ≈ #ffffff73
+
+font=JetBrainsMono Nerd Font 10
+background-color=#0f0f0fcc
+text-color=#ffffffff
+border-color=#ffffff73
+border-size=1
+border-radius=12
+padding=12
+margin=8
+default-timeout=5000
+max-visible=5
+anchor=top-right
+outer-margin=10
+width=300
+height=100
+max-icon-size=64
+
+# Sound + "which apps notify" log for every notification (sound is chosen per app
+# in the controlpanel-notify region below; `default` = the region's default sound).
+on-notify=exec ~/.config/mako/notify-hook "$id" default
+
+# >>> controlpanel-notify  (written by Settings > Notifications; edit it there)
+# cp: {"default_sound": "/usr/share/sounds/freedesktop/stereo/service-login.oga", "volume": 1.5}
+
+[app-name="Claude Code"]
+# cp: {"sound": "/usr/share/sounds/ocean/stereo/bell-window-system.oga", "colour": "role:green", "mode": "timed", "seconds": 15, "volume": null}
+on-notify=exec ~/.config/mako/notify-hook "$id" /usr/share/sounds/ocean/stereo/bell-window-system.oga
+border-color=#22c55eff
+border-size=3
+default-timeout=15000
+ignore-timeout=1
+
+[app-name="Claude Code · Approval"]
+# cp: {"sound": "/usr/share/sounds/ocean/stereo/bell.oga", "colour": "role:amber", "mode": "stay", "seconds": 6, "volume": null}
+on-notify=exec ~/.config/mako/notify-hook "$id" /usr/share/sounds/ocean/stereo/bell.oga
+border-color=#f5a623ff
+border-size=3
+default-timeout=0
+ignore-timeout=1
+
+[app-name="Pomodoro"]
+# cp: {"sound": "default", "colour": "role:accent", "mode": "global", "seconds": 6, "volume": null}
+on-notify=exec ~/.config/mako/notify-hook "$id" default
+border-color=#7db0ffff
+border-size=3
+
+[app-name="TestApp"]
+# cp: {"sound": "/usr/share/sounds/freedesktop/stereo/bell.oga", "colour": "role:cyan", "mode": "timed", "seconds": 3, "volume": null}
+on-notify=exec ~/.config/mako/notify-hook "$id" /usr/share/sounds/freedesktop/stereo/bell.oga
+border-color=#22d3eeff
+border-size=3
+default-timeout=3000
+ignore-timeout=1
+# <<< controlpanel-notify
+
+[urgency=low]
+text-color=#ccccccff
+
+[urgency=high]
+border-color=#ef4444cc
+default-timeout=0
+
+# "No Pomodoro running" reminder (~/.config/taskbar/nudge.py). Kept outside the
+# controlpanel region so Settings never rewrites it. Left-click: the dashboard's Tasks
+# page to pick a task; right-click: an hour of quiet. Both dismiss it.
+[app-name="Pomodoro reminder"]
+on-button-left=exec hyprctl dispatch exec "$HOME/.config/taskbar/dashboard --page tasks"; makoctl dismiss -n "$id"
+on-button-right=exec "$HOME/.config/taskbar/pomoctl" nudge --snooze 60; makoctl dismiss -n "$id"
+
+# Do Not Disturb — toggled by Waybar (custom/dnd -> makoctl mode -t do-not-disturb).
+# Notifications are still recorded in history (makoctl restore / history).
+[mode=do-not-disturb]
+invisible=1
+on-notify=exec ~/.config/mako/notify-hook "$id" none
